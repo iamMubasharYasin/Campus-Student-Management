@@ -1,0 +1,484 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Campus | Student Management</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="#overview">
+            <span class="brand-mark">C</span>
+            <span>
+                Campus
+                <span class="brand-sub">Student management</span>
+            </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <a class="nav-link active" href="#overview">
+                <span class="nav-icon">◫</span> Overview
+            </a>
+
+            <a class="nav-link" href="#students">
+                <span class="nav-icon">◎</span> Students
+            </a>
+
+            <a class="nav-link" href="#departments">
+                <span class="nav-icon">▥</span> Departments
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="connection">
+                <span id="connectionDot"
+                      class="dot connecting"></span>
+
+                <span>
+                    <b id="connectionText">Connecting</b>
+                    <small>MongoDB API</small>
+                </span>
+            </div>
+
+            <div class="profile">
+                <span class="avatar owner">MY</span>
+                <span>
+                    <b>Mubashar Yasin</b>
+                    <small>Local workspace</small>
+                </span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main" id="overview">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="crumb">
+                <button class="icon-button mobile-toggle"
+                        id="menuBtn"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <span>Workspace</span>
+                <span class="crumb-sep">/</span>
+                <b>Overview</b>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="button secondary compact"
+                        id="refreshBtn">
+                    ↻ <span>Refresh</span>
+                </button>
+
+                <button class="icon-button"
+                        id="themeBtn"
+                        aria-label="Toggle dark theme">
+                    ◐
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- Page heading -->
+            <section class="page-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        ACADEMIC ADMINISTRATION
+                    </p>
+
+                    <h1>Student overview</h1>
+
+                    <p>
+                        Manage student records and track
+                        enrollment across departments.
+                    </p>
+                </div>
+
+                <button class="button primary" id="addBtn">
+                    + Add student
+                </button>
+
+            </section>
+
+            <div id="errorBanner"
+                 class="error-banner"
+                 role="alert"
+                 hidden></div>
+
+            <!-- Statistics cards -->
+            <section class="stats">
+
+                <article class="metric">
+
+                    <div class="metric-top">
+                        <span>Total students</span>
+                        <span class="metric-icon green">◎</span>
+                    </div>
+
+                    <strong id="totalCount">—</strong>
+                    <span class="metric-note">
+                        All student records
+                    </span>
+
+                </article>
+
+                <article class="metric">
+
+                    <div class="metric-top">
+                        <span>Departments</span>
+                        <span class="metric-icon blue">▥</span>
+                    </div>
+
+                    <strong id="departmentCount">—</strong>
+                    <span class="metric-note">
+                        Represented in records
+                    </span>
+
+                </article>
+
+                <article class="metric">
+
+                    <div class="metric-top">
+                        <span>Semesters</span>
+                        <span class="metric-icon purple">◫</span>
+                    </div>
+
+                    <strong id="semesterCount">—</strong>
+                    <span class="metric-note">
+                        Distinct active semesters
+                    </span>
+
+                </article>
+
+                <article class="metric">
+
+                    <div class="metric-top">
+                        <span>Final semester</span>
+                        <span class="metric-icon orange">↗</span>
+                    </div>
+
+                    <strong id="finalCount">—</strong>
+                    <span class="metric-note">
+                        Students in semester 8
+                    </span>
+
+                </article>
+
+            </section>
+
+            <!-- Analytics -->
+            <section class="analytics" id="departments">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Enrollment by department</h2>
+                            <p>Distribution of student records</p>
+                        </div>
+
+                        <span class="chip">Live data</span>
+                    </div>
+
+                    <div class="department-chart"
+                         id="departmentChart">
+                        <p class="empty-small">Loading data...</p>
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Semester distribution</h2>
+                            <p>Students in each semester</p>
+                        </div>
+                    </div>
+
+                    <div class="semester-chart"
+                         id="semesterChart"></div>
+
+                    <div class="chart-key">
+                        <span class="legend-dot"></span>
+                        Students per semester
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Student records -->
+            <section class="panel records" id="students">
+
+                <div class="panel-heading records-heading">
+
+                    <div>
+                        <h2>Student directory</h2>
+                        <p>View and manage registered students.</p>
+                    </div>
+
+                    <span class="record-count"
+                          id="recordCount">— records</span>
+
+                </div>
+
+                <!-- Search and filters -->
+                <div class="filters">
+
+                    <label class="search">
+                        <span>⌕</span>
+                        <input type="search"
+                               id="searchInput"
+                               aria-label="Search students"
+                               placeholder="Search name, email or roll number">
+                    </label>
+
+                    <div class="filter-group">
+
+                        <select id="departmentFilter"
+                                aria-label="Filter by department">
+                            <option value="">All departments</option>
+                        </select>
+
+                        <select id="semesterFilter"
+                                aria-label="Filter by semester">
+                            <option value="">All semesters</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Students table -->
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll number</th>
+                                <th>Department</th>
+                                <th>Semester</th>
+                                <th class="actions-col">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsBody">
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    Loading students...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="table-footer">
+
+                    <span id="resultText">Loading...</span>
+
+                    <div class="pagination">
+
+                        <button class="button secondary compact"
+                                id="prevBtn" disabled>
+                            Previous
+                        </button>
+
+                        <span id="pageText">1</span>
+
+                        <button class="button secondary compact"
+                                id="nextBtn" disabled>
+                            Next
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>Campus Student Management</span>
+                <span>ASP.NET Core · MongoDB</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- Add / Edit Student Modal -->
+    <dialog class="modal"
+            id="studentDialog"
+            aria-labelledby="formTitle">
+
+        <form id="studentForm">
+
+            <div class="modal-heading">
+
+                <div>
+                    <h2 id="formTitle">Add student</h2>
+                    <p>Enter the student's academic information.</p>
+                </div>
+
+                <button type="button"
+                        class="icon-button"
+                        id="closeFormBtn"
+                        aria-label="Close dialog">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="form-grid">
+
+                <label class="full">
+                    Full name
+                    <input id="name"
+                           name="name"
+                           placeholder="Enter full name"
+                           required maxlength="120">
+                </label>
+
+                <label class="full">
+                    Email address
+                    <input id="email"
+                           name="email"
+                           type="email"
+                           placeholder="student@example.com"
+                           required maxlength="160">
+                </label>
+
+                <label class="full">
+                    Department
+                    <input id="department"
+                           name="department"
+                           list="departmentOptions"
+                           placeholder="Computer Science"
+                           required maxlength="120">
+
+                    <datalist id="departmentOptions"></datalist>
+                </label>
+
+                <label>
+                    Roll number
+                    <input id="rollNumber"
+                           name="rollNumber"
+                           placeholder="CS-001"
+                           required maxlength="50">
+                </label>
+
+                <label>
+                    Semester
+
+                    <select id="semester"
+                            name="semester" required>
+
+                        <option value="">Select semester</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+            <p class="form-error"
+               id="formError" role="alert" hidden></p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="button secondary"
+                        id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="button primary"
+                        id="saveBtn">
+                    Save student
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Delete Confirmation -->
+    <dialog class="modal delete-modal"
+            id="deleteDialog"
+            aria-labelledby="deleteTitle">
+
+        <div class="modal-heading">
+            <div>
+                <h2 id="deleteTitle">Delete student?</h2>
+                <p id="deleteMessage">
+                    This record will be permanently deleted.
+                </p>
+            </div>
+        </div>
+
+        <p class="form-error"
+           id="deleteError" role="alert" hidden></p>
+
+        <div class="modal-actions">
+
+            <button class="button secondary"
+                    id="cancelDeleteBtn">
+                Cancel
+            </button>
+
+            <button class="button danger"
+                    id="confirmDeleteBtn">
+                Delete student
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="overlay" id="overlay" hidden></div>
+
+</body>
+</html>
